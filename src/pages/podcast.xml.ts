@@ -3,7 +3,7 @@ import { OP3_PREFIX, SITE_URL, absolute } from "../data/site";
 import { getInterviews } from "../data/interviews";
 import { chaptersOf, timestamp } from "../lib/questions";
 
-// Podcast RSS feed, submitted once to Apple Podcasts, Spotify, Deezer and Amazon Music.
+// Podcast RSS feed, submitted once to Spotify and Deezer.
 // An interview becomes an episode as soon as public/assets/audio/<slug>.mp3 exists
 // (its .json gives the duration).
 const SHOW = {
