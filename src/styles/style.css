@@ -449,7 +449,7 @@ p {
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 2px var(--background);
-  transform: rotate(calc((var(--i) - 1.5) * -8deg));
+  transform: rotate(calc((var(--i) - 0.5) * -8deg));
   transition: margin 400ms var(--ease-out), transform 400ms var(--ease-out);
 }
 
