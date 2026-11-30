@@ -10,7 +10,6 @@ import { optimized } from "../lib/images";
 
 const interviews = await getInterviews();
 
-const [latest] = interviews;
 const filters = ["PostgreSQL", "MongoDB", "Open Source", "Cloud", "Databases"];
 const logos = [
   { file: "google.png", name: "Google", cls: "logo-google" },
@@ -26,7 +25,6 @@ const logos = [
 ];
 const faces = await Promise.all(interviews.map((i) => optimized(i.face, { width: 44, densities: [1, 2] })));
 const logoImages = await Promise.all(logos.map((logo) => optimized(`assets/logos/${logo.file}`, { width: 185, densities: [1, 2] })));
-const featured = await optimized(latest.photo, { widths: [400, 603, 900, 1206] });
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -93,27 +91,6 @@ const jsonLd = {
           <li class="logo-cell"><img class={`logo-img ${logo.cls}`} src={logoImages[index].src} srcset={logoImages[index].srcset} alt={`${logo.name} logo`} loading="lazy" /></li>
         ))}
       </ul>
-    </section>
-
-    <section class="home-section" id="latest">
-      <div class="home-section-head">
-        <p class="section-label">Latest interview</p>
-      </div>
-      <a class="featured" href={`./articles/${latest.slug}.html`}>
-        <div class="featured-media">
-          <img src={featured.src} srcset={featured.srcset} sizes="(max-width: 760px) calc(100vw - 32px), 603px" alt={`Portrait of ${latest.name}`} fetchpriority="high" />
-          <span class="featured-badge">New</span>
-        </div>
-        <div class="featured-copy">
-          <div>
-            <p class="featured-meta">New release · {formatDate(latest.published)}</p>
-            <h2 class="featured-title">{latest.name}</h2>
-            <p class="featured-role">{latest.role}</p>
-            <p class="featured-excerpt">{latest.excerpt}</p>
-          </div>
-          <span class="btn">Read interview <span class="btn-arrow" aria-hidden="true">→</span></span>
-        </div>
-      </a>
     </section>
 
     <section class="home-section" id="interviews">
