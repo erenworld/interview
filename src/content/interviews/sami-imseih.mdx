@@ -1,0 +1,154 @@
+---
+name: Sami Imseih
+role: PostgreSQL Contributor @AWS
+published: 2026-12-02
+modified: 2026-12-02
+excerpt: Sami Imseih talks about going from Oracle reports as an intern to the PostgreSQL contributors team at AWS, reworking pg_stat_statements, and why accountability matters more than ever with AI.
+tags: [Interviews, Engineering, PostgreSQL, AWS, Open Source, AI, Databases]
+photo: assets/sami.jpeg
+face: assets/faces/sami-imseih.jpg
+ogImage: null
+voice: male
+quote: You ask for the opportunity, and you'll find people who will give it to you.
+location: Chicago, USA
+links: []
+worksFor:
+  name: AWS
+  url: https://aws.amazon.com/
+---
+
+## Can you introduce yourself?
+
+I'm Sami Imseih, a Postgres significant contributor. I've been contributing to the Postgres project for about five years, it will be five years in March of next year.
+
+I started my career working with Oracle around 2005, developing applications. In 2010 I moved to database administration, doing both Oracle and Postgres. I was primarily focused on Oracle, but the company I worked for was starting to lean more toward Postgres, for the obvious reasons: cost savings and more. The first version I worked on was 8.4. That was around 2010; I think 9.0 was already available, and I actually ended up doing a migration to it. So I've been working with Postgres as a user for a long time, around 16 years now, and doing upstream development for around four and a half years.
+
+In 2019 I was hired by Amazon to help with migrations from Oracle to Postgres. It was a major project they announced publicly: they were moving all their Oracle databases to Postgres, and I was lucky enough to be hired to help with some of those migrations. I've been with Amazon ever since. Along the way I've taken on database engineering roles and worked with [Aurora](https://aws.amazon.com/rds/aurora/), the Postgres flavor of AWS Aurora. Eventually I settled into the Postgres contributors team, where I've been for the last two years, working with [Joe Conway](https://joeconway.com/) and a lot of other great contributors and committers.
+
+Outside of that, I live in Chicago. I'm married with two kids, two girls.
+
+## How did you get into programming, and why?
+
+I'm going to age myself here, but I got into programming in the late 90s through a friend. I was taking a CAD class, for drafting, and found it very interesting. I met someone in that class I hadn't really talked to much at school. We started working on our project together, and he was really good at CAD, but he was also really good at C++. He was actually competing in national C++ competitions. I thought, "That sounds pretty cool." Then he started showing me what programming actually is.
+
+I had a computer, but I was just playing games on it at the time. I was 14 or 15 years old. Then I realized there's a whole world of programming out there. C++ was my first experience, and I haven't really done any C++ since, but I thought it was very cool.
+
+Eventually I really enjoyed object-oriented programming. I understood the concept well. Something in my mind just clicked with the way it works, and I got really interested in Java. So it was someone at school who exposed me to that world, and I got into it. Then I went to university to study computers.
+
+## After C++, how did you discover the world of databases?
+
+My friend didn't really know about databases, or at least he never talked to me about them. I joined the computer science program at [DePaul University](https://www.depaul.edu/) in Chicago, and the whole idea was that I was going to become a Java programmer, because that was the cool thing to do back then. I was taking all these classes, learning the theory and writing programs. I think my first Java program used an open map API. I thought it was pretty cool that I could write a Java program and access these APIs to build a map. So I thought that's what I was going to do for my career.
+
+But there was a mandatory class on Oracle. The professor was not just a professor; he was actually working on Oracle, an adjunct professor I guess. He gave us a lot of real-world experience and practical information about Oracle. I thought, "Oh yes, you do need to store data somewhere." Then he started talking about relational databases, and the same way object-oriented programming made sense to me, relational databases just made sense too.
+
+So I started learning more about Oracle, and I realized I was pretty good at writing SQL and understood it. My grades were good in that class. Honestly, after all this time, it's one of the only classes I truly remember taking in college. People forget most of the classes they've taken, but the ones that stick out are the ones you're still using and thinking about to this day. That's one of them, along with the Python class I took.
+
+## After that, you had your first job at [Zebra Technologies](https://www.zebra.com/). How did you pick your first job?
+
+I was looking for an internship, either through the university or a job website. Finding an internship was one of my goals. I found this company, about a 45-minute drive from my house, hiring interns to work on Oracle Reports, with some SQL experience required. I thought, "I know SQL. I'm an intern. What's the worst that could happen? They'll fire me."
+
+So I got there and started writing Oracle Reports. Depending on how much you've worked with Oracle, you may not know it: Oracle Reports is basically a tool where you write SQL against the database, and it generates a report that business people use. That's the simplest way I can explain it.
+
+Then I started working with the larger team at the company. As I got better and they saw me getting bored with writing reports, they gave me more advanced work. Eventually I was writing code for C applications that ran the factory line where Zebra manufactures barcode printers. Engineering and manufacturing were all in one building. These C applications ran against the Oracle database and handled the shipping and picking of items. It was mission-critical, and getting that experience as an intern was awesome. After college they hired me, and I spent about two more years there, maybe two and a half, before moving on.
+
+## Was there someone who shaped your career along the way?
+
+There are a lot of people who gave me opportunities. One is my first manager at Zebra. The fact that he kept me around after I caused a major outage was unexpected for me at the time. I pushed some code into production and the factory line went down. I was panicking. He was a longtime tech guy managing tech teams, and he said, "These things happen. Just make sure it doesn't happen again." Everybody in a tech career will face a situation like that; I had mine early, as an intern, and they kept me around. That manager, Tim, did not scold me or get too upset. That shapes your thinking about how the industry works, but it also hardens you and makes you think about how to approach problems going forward.
+
+The other person is from a company called NAVTEQ, a map company. We supplied maps. I started there building their maps, writing ETL with SQL and other tools to bring different mapping data into their core database. I was working with the DBAs a lot at the time. One of them, Joe Babic, was a seasoned DBA who had been with the company for a long time. I saw him at the gym one time and told him I was interested in becoming a DBA. He trusted me, since we had worked together a lot, and he introduced me to his manager, Dominic. I knew Dominic, but we had never formally met. Dominic gave me a chance: "You want to be a DBA? Come on board."
+
+They took me on, and I spent about 11 years there, nine or a bit more of that as a DBA working on Oracle and Postgres. It's all thanks to these people who gave me the opportunity. You ask for the opportunity, and you'll find people who will give it to you.
+
+## Today you're at AWS. How did you end up there?
+
+When I joined AWS, it was initially on the AWS DBA team, to do Oracle to Postgres migrations. After some months we finished all the migrations, and the hard job became supporting all these new Postgres databases. I started working with a lot of internal users, helping them solve their problems with Postgres. I was learning and they were learning. I knew my way around Postgres, but I started running into issues I never thought I would see, because the scale we run at is obviously big. Every day was a learning experience working with these different teams.
+
+Eventually I joined the database engineering team. I started working with external customers, helping them be successful on Postgres, whether on Aurora or open source, and I was also doing engineering. I'd say my job was 50/50. The engineering work eventually made me want to dedicate myself more to the internals and to developing actual features, and that's when I joined the contributors team.
+
+## You had a lot of Oracle experience before that. How can someone without much experience in the database field join today?
+
+It depends on which part. On the engineering side, from what I've observed, a lot of people come straight out of college and join AWS based on their development and coding experience. I've seen many talented people take on the role of database developer. They didn't come in with database experience, or maybe they knew a little, and they started learning how databases work. They ask a lot of questions, they study, they do their own research. When they're given a task, they don't just work on it at the surface level; they try to understand how the database should work. Those are the ones I've seen become very successful and become experts.
+
+I've seen developers come out of college not knowing what a database is, and six months later they're talking about how the planner works, because they focus on that specific code base and learn it deeply. What they don't have is practical experience. It's always good to have it, but you can also get it by talking to people who do. At Amazon there's that mixture of people with operational experience and developers who are really good at coding. When you put the two together, everybody can become successful.
+
+## What's the most technically challenging thing you work on?
+
+The big project I've been working on for over a year, maybe a year and a half, is improving an extension called [pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html). It's challenging because we're taking an extension built 15 years ago, with different assumptions, and trying to make it work for modern workloads under a new system of collecting stats.
+
+The extension itself will probably be the easy part. Most of the work has been the prerequisites, because the cumulative stats system wasn't built with something like pg_stat_statements in mind. Table stats, for example, change at low frequency. pg_stat_statements has to handle a workload you can't predict: you could have a few unique queries or many unique queries, and you somehow have to make them fit in the same box. I've been thinking about that problem a lot, and it's coming along. Luckily there's been a lot of traction, and a lot of the prerequisite work has been committed. But getting all the right pieces to work toward what I think should be the end goal for this extension has been very technically challenging. It takes a long time to get into the details; you can go read the thread. It's been one of the more interesting and technically challenging projects I've worked on.
+
+## What's your favorite feature or extension in PostgreSQL right now?
+
+My favorite extension is pg_stat_statements, but my favorite feature right now is REPACK. I've done a lot of operational work helping customers get out of really difficult bloat problems, and I've spent a lot of time with users on the classic third-party [pg_repack](https://github.com/reorg/pg_repack) extension. Having a REPACK command in core that uses logical replication instead of triggers is really cool, and really useful. I spent a lot of time testing that feature before it was finalized in Postgres 19.
+
+The catch-up phase is always the most difficult part, especially for highly transactional workloads. If you have a large table with a lot of transactions, catching up will be something to watch, and we'll see what issues people report. I do anticipate reports of "this thing is not catching up," which will put more emphasis on improving logical replication. But I'm glad it's in, I'm glad people will be using it, and I expect it to improve over time.
+
+## You said someone can learn how the planner works in six months. How can someone learn the database field?
+
+In this age of AI, I think it's actually much easier. When I learned databases, I had practical experience because I worked in operations. But I also had Google and Stack Overflow to learn about problems I hadn't experienced myself, and I read books about practical use cases.
+
+With AI, that information is much more accessible for someone who can ask the right questions. It really comes down to asking the right question to get back a valuable answer. AI makes the feedback faster, but you still have to ask the right questions. You can start with "What is a relational database?" and then ask "What are the pitfalls?" Always ask what the problems are in running such a system. Don't start by asking about the best things about a database; you can ask that eventually. If there are no problems or issues to fix, there's really nothing to do in our world.
+
+A good question, for example, is "What issues do people face with Postgres at scale?" Once you start asking those questions, an AI agent gives you quick feedback, and you can go down the rabbit hole and keep asking more. I think you can really get up to speed. It's always been this way; now you just have a faster way to get the information.
+
+## Do you have top books you'd recommend for mastering this field?
+
+Yes, and I brought one here. There's a famous Oracle figure named Cary Millsap, who runs a company called [Method R](https://method-r.com/). He has a few famous books about performance tuning and making your database faster. This one, *How to Make Things Faster*, came out around the COVID era. It's a follow-up to his earlier book, *Optimizing Oracle Performance*, from 2003.
+
+What's interesting about these books, for anyone starting with databases who wants to understand performance, is that he talks about his experience going into companies and trying to figure out what their problem is. He doesn't go in and start right away on the technical side; he first tries to understand the problem. He tells a story about someone looking up the company Xerox on their terminal and having to scroll through 46 pages before finding the X. And he says, "Well, you can just type X and it filters the list."
+
+It sounds silly to us, but his point is that when you work on database performance, the main thing is not the technical solution but the user experience, because optimizing can mean different things. It depends on the goal you're trying to achieve. For someone, 40 ms latency could be the next goal, and once they reach it, they might want something better. Performance optimization is not just a technical problem. It's also political, and it's driven by business needs.
+
+The way he describes it is very interesting, especially for someone who only focuses on code. If you do that in the database world, you fail. Look at any thread on pgsql-hackers: the ones that succeed come with real-world, practical use cases, not just "Here's some code, go run it and test it." Nobody will entertain that. People want to know why we should do what you're suggesting. So you need the use cases and the trade-offs. Not everything faster is better: faster with more technical debt is not a good thing, and something slightly slower with less technical debt is probably the better solution. Reading Millsap puts that in perspective and takes you out of the mindset of just writing code, or having AI write code. You ask: what is the end result I'm trying to reach?
+
+## Are there other books?
+
+Not really. I have a lot of books, but I like working with statistics and performance metrics. Even when I was doing Oracle, wait events were what I always preached to everyone. Cary Millsap's books are about Oracle, but they apply to anyone who works with databases, because his approach to the problem is general. Those are the books that had the most impact on me.
+
+## How can someone start contributing to Postgres?
+
+Find an area of Postgres you're interested in, find a small feature, and just go for it. In my experience, I had a need for something. I think my first real contribution was a bug I found in replication. I fixed it and submitted it on [pgsql-hackers](https://www.postgresql.org/list/pgsql-hackers/). A bunch of people told me it was the wrong solution, and eventually I came up with the right patch.
+
+Then I worked on a feature in pg_stat_progress_vacuum to show how many indexes vacuum has already completed, because I had a real-world need for it. I was so annoyed at not being able to tell customers how much longer their vacuum needed. So I found an area of interest, learned more about it, and kept pursuing it.
+
+People get nervous about submitting a patch, but the community is very receptive to ideas. You should always keep that in mind. People will give you feedback, and sometimes it may read as harshly critical, but they're just trying to help you advance the idea. So don't worry about what others will say. If you have a good idea, put it out there and start contributing. I know it's generic advice, but that's really how it is.
+
+## What do you think about AI and its impact?
+
+It's obviously very impactful. One of my biggest worries about AI is people not taking ownership of their work. I read a stat somewhere, and I don't know how they came up with the number, that developers accept only about 30% of AI-generated code. That's good, but it's still high. It means people put in a request, get code back, take it at face value and use it. I think that number should be lower.
+
+That doesn't mean AI-generated code should never be accepted, but you need to take ownership. Maybe you don't read every single line, but you need to understand exactly what it's doing and be able to put your name behind it. To me, that's the most important thing.
+
+I don't think anyone can say they no longer need to learn programming languages, paradigms or theory. A serious person developing with AI has to sit in front of a terminal and explain in detail what they want the agent to build. So you need to understand the architecture, the performance implications and how the code will be maintained over time. Those things don't go away. The way I see it, AI just makes mistakes much faster. So you still need to slow down and understand. You may not write the code by hand, but you need to understand every part of the code you put your name behind. That's even more true in open source, where your name is attached to the work you submit. So AI changes things in that respect, but the basics are the basics, and they won't go away. Accountability matters.
+
+## Will AI replace junior developers?
+
+I hope not. I think it's more of a business decision. This may sound pessimistic, but some companies think they can. The companies that understand the long-term implications are pushing back on that idea, because nobody starts out as a senior developer. Everything we just talked about, accountability and understanding the code, applies to a junior developer as much as to a senior one. If you're not cultivating junior developers, there will be no senior developers in the future. You can't skip that step.
+
+I think the market will eventually work itself out. You have to cultivate talent; you can't use AI just as a money-making thing. It has to improve the industry and the process. Companies that are serious about their products will understand that you can't skip junior developers. That's my opinion.
+
+What do you think about traditional university in 2026? We can learn a lot of things fast now.
+
+To be honest, I don't know how much value it has. Yes, you can learn a lot on your own. I'm talking only about our field. I think the main reason it's still required is that companies say it's required, and they use universities to find talent in specific places, whether or not you get any value out of it as an individual. You learn something in class, but that's 45 minutes once a week. As I told you, I only remember one class from university. Everything I've learned has come over time, spending time on my computer and breaking things. That will always be the case.
+
+We're in a field where all the information is out there; it's up to you how you go and learn it. So in short, I don't know if traditional university really has value beyond the economic one, because that's where companies find you. Honestly, if you have a few GitHub projects that become successful, that's free and it beats any university out there. I know that's not what people want to hear, but that's the reality.
+
+## So showing practical skills matters more than studies?
+
+100%. Of course.
+
+## On the personal side, what's the most impactful advice you've ever received?
+
+The most practical advice I've received goes against what a lot of people say. People usually want to work in the field they love. I enjoy what I do, but if you only go after the thing you love, you may not love it after a while. Go after the thing you're good at. You might be good at something without loving it. The advice I heard once was: go after what will make you successful in life and help you have a long career. That's what attracted me to this field. As I became good at it and understood it, I learned to love it.
+
+What I really loved doing when I was younger was drawing. But I'm no Picasso, so I don't think I would have built a career on it, unless I drew a picture worth a billion dollars. If I had followed my love of art, maybe I would have become an artist. Instead I found the field I'm good at, and as I got better and grew my career, I learned to love it. Now I can't imagine doing anything else.
+
+Nobody really gave me that advice directly. I saw it in the way my family worked. They didn't do things they particularly loved; they did things they were good at, and they learned to love their careers over time. It comes from how I've experienced life with the people around me.
+
+## Do you have any career regrets?
+
+Not really. I guess you always have some. Maybe I should have joined Apple back in the day, or joined Amazon earlier, but I didn't know any better. These companies have become central to our lives over the last 15 to 20 years. When I started out, they were there, but they weren't the names they are now. I wish I'd had the foresight to join early. That's a regret, I guess, but there's nothing I can do about it.
+
+## Anything you'd like to share, a project or a message for the readers and listeners?
+
+If you're interested in contributing to Postgres, please do. To me, it's one of the best open source communities out there. It's very welcoming, and you'll learn a lot, even if your work doesn't get committed. Don't be afraid of getting into the community and becoming active. That's my message to everyone listening.
