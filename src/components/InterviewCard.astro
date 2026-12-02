@@ -6,7 +6,7 @@ interface Props {
   interview: Interview;
 }
 const { interview: i } = Astro.props;
-const photo = await optimized(i.photo, { width: 120, densities: [1, 2] });
+const photo = await optimized(i.photo, { width: 400 });
 ---
 <a class="article-card" href={`./articles/${i.slug}.html`}>
   <div class="article-card-header">

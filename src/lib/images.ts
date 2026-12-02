@@ -20,7 +20,7 @@ type Size = { width?: number; height?: number; densities?: number[]; widths?: nu
 export const optimized = async (path: string, size: Size) => {
   const src = source(path);
   if (src.format === "svg") return { src: src.src, srcset: undefined };
-  const image = await getImage({ src, format: "webp", quality: 75, ...size });
+  const image = await getImage({ src, format: "webp", quality: 90, ...size });
   return { src: image.src, srcset: image.srcSet.attribute || undefined };
 };
 

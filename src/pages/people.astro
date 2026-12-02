@@ -8,7 +8,7 @@ import { optimized, shareUrl } from "../lib/images";
 const interviews = await getInterviews();
 
 const guests = [...interviews].sort((a, b) => a.name.localeCompare(b.name));
-const faces = await Promise.all(guests.map((guest) => optimized(guest.face, { width: 140, densities: [1, 2] })));
+const faces = await Promise.all(guests.map((guest) => optimized(guest.face, { width: 400 })));
 const photos = await Promise.all(guests.map((guest) => shareUrl(guest.photo)));
 const count = (n: number) => `Appears in ${n} interview${n === 1 ? "" : "s"}`;
 
