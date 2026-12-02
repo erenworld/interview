@@ -200,75 +200,6 @@ if (btns.length && cards.length) {
   });
 }
 
-const scrambleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%#@";
-const activeScrambles = new WeakMap();
-
-document.querySelectorAll(".brand").forEach((brand) => {
-  const original = brand.textContent.trim();
-  brand.setAttribute("data-brand-label", original);
-  let hasPlayedIntro = false;
-
-  const runScramble = () => {
-    if (activeScrambles.has(brand)) {
-      window.clearInterval(activeScrambles.get(brand));
-    }
-
-    let frame = 0;
-    const totalFrames = original.length + 6;
-    const timer = window.setInterval(() => {
-      const nextText = original
-        .split("")
-        .map((char, index) => {
-          if (char === " ") {
-            return " ";
-          }
-
-          if (index < frame / 2) {
-            return original[index];
-          }
-
-          return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-        })
-        .join("");
-
-      brand.textContent = nextText;
-      frame += 1;
-
-      if (frame > totalFrames) {
-        window.clearInterval(timer);
-        activeScrambles.delete(brand);
-        brand.textContent = original;
-      }
-    }, 38);
-
-    activeScrambles.set(brand, timer);
-  };
-
-  const runIntroScramble = () => {
-    if (hasPlayedIntro) {
-      return;
-    }
-
-    hasPlayedIntro = true;
-    runScramble();
-  };
-
-  brand.addEventListener("mouseenter", runScramble);
-  brand.addEventListener("focus", runScramble);
-  brand.addEventListener("mouseleave", () => {
-    if (!activeScrambles.has(brand)) {
-      brand.textContent = original;
-    }
-  });
-  brand.addEventListener("blur", () => {
-    if (!activeScrambles.has(brand)) {
-      brand.textContent = original;
-    }
-  });
-
-  window.setTimeout(runIntroScramble, 180);
-});
-
 // Sticky audio player. Set it to the episode to play, e.g.
 //   { title: "Name, Role @Company", src: "assets/audio/<slug>.mp3", page: "articles/<slug>.html" }
 // (paths relative to the site root), or null for no player.
@@ -627,7 +558,7 @@ if (articleBody) {
   // In-page links scroll smoothly (see above) without a hashchange: flash once they arrive.
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]');
-    if (link) setTimeout(() => flashTarget(decodeURIComponent(link.hash.slice(1))), prefersReducedMotion ? 0 : 1400);
+    if (link) setTimeout(() => flashTarget(decodeURIComponent(link.hash.slice(1))), 0);
   });
 }
 
@@ -1416,7 +1347,7 @@ if (articleBody) {
   const fromHash = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
   if (fromHash && fromHash.classList.contains("book")) {
     fromHash.scrollIntoView({ block: "center" });
-    setTimeout(() => openBook(fromHash.querySelector(".book-open")), 500);
+    openBook(fromHash.querySelector(".book-open"));
   }
 })();
 

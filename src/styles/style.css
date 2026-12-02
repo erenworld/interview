@@ -523,11 +523,11 @@ p {
   color: var(--fg-60);
 }
 
-html.motion .listen-menu[open] .listen-list {
+.listen-menu[open] .listen-list {
   animation: listen-pop 320ms var(--ease-out) both;
 }
 
-html.motion .listen-menu[open] .listen-list li {
+.listen-menu[open] .listen-list li {
   animation: listen-item 420ms var(--ease-out) both;
   animation-delay: calc(60ms + var(--i) * 55ms);
 }
@@ -3863,3 +3863,21 @@ html.motion .nonreader.is-in {
   background: var(--fg-5);
 }
 
+
+/* No motion: no transitions, animations or delays anywhere, except the Listen buttons and the guest faces in the hero. */
+:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *)),
+:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *))::before,
+:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *))::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+html {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen-menu *, .listen-btn * {
+    animation: none !important;
+  }
+}
