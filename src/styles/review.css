@@ -1602,3 +1602,89 @@ body.has-audio-player .fr-footer {
 .article-body .shelf-card:hover {
   border-color: rgba(0, 5, 3, 0.18);
 }
+
+/* ===============================================================
+   Guest list: one person per row (portrait, name and role | short
+   description | topic tag), a grey rule between rows, none under the last
+   =============================================================== */
+.home-section .article-list {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.home-section .article-list .article-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px clamp(24px, 4vw, 64px);
+  padding: 24px 0;
+  margin: 0;
+  border-left: 0;
+  border-bottom: 1px solid rgba(0, 5, 3, 0.14);
+}
+
+.home-section .article-list .article-card:last-child {
+  border-bottom-color: transparent;
+}
+
+.home-section .article-list .article-card .card-person .article-media {
+  width: 88px;
+}
+
+.home-section .article-list .article-card .card-short {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-line-clamp: 3;
+}
+
+.home-section .article-list .article-card .tag-row {
+  margin: 0;
+  padding: 0;
+  justify-content: flex-end;
+}
+
+@media (max-width: 800px) {
+  .home-section .article-list .article-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px 0;
+  }
+  .home-section .article-list .article-card .tag-row {
+    justify-content: flex-start;
+  }
+}
+
+/* Old named grid areas from the first theme must not place the row's cells */
+.home-section .article-list .article-card > * {
+  grid-area: auto;
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.home-section .article-list .article-card:not(:last-child) {
+  border-bottom-color: rgba(0, 5, 3, 0.14) !important;
+}
+
+.home-section .article-list .article-card:last-child {
+  border-bottom-color: transparent !important;
+}
+
+.home-section .article-list .article-card .article-headline {
+  min-height: 0;
+  padding-right: 0;
+  margin-top: 0;
+}
+
+.home-section .article-list .article-card h2,
+.home-section .article-list .article-card h3 {
+  min-height: 0;
+  margin-top: 0;
+}
+
+/* One row only: drop the old named areas and rows that added empty tracks (and their gaps) */
+.home-section .article-list .article-card {
+  grid-template-areas: none !important;
+  grid-template-rows: auto !important;
+  grid-auto-flow: column;
+}
