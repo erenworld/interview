@@ -2881,13 +2881,17 @@ html.motion .place-card.is-in .place-frame {
 
   .pull-quote {
     margin-bottom: 48px;
-    padding: 56px 0 0;
+    padding: 4px 0 0 40px;
   }
 
   .pull-quote::before {
     top: -0.1em;
     left: -0.02em;
-    font-size: 100px;
+    font-size: 80px;
+  }
+
+  .pull-quote blockquote p {
+    font-size: clamp(24px, 6.4vw, 32px);
   }
 
   .article-body .shelf-card {
