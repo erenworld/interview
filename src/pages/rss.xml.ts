@@ -2,7 +2,7 @@ import rss from "@astrojs/rss";
 import { SITE_URL, absolute } from "../data/site";
 import { getInterviews } from "../data/interviews";
 
-// The interviews as an RSS feed, for feed readers (the newsletter lives on Substack).
+// The interviews as an RSS feed, for feed readers.
 export async function GET() {
   const interviews = await getInterviews();
   return rss({

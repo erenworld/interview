@@ -5,17 +5,21 @@ interface Props {
   base: string;
 }
 const { base } = Astro.props;
+// The wordmark sits in the middle of the menu, half the links on each side
+const half = Math.ceil(NAV.length / 2);
 ---
 <header class="topbar">
   <div class="topbar-brand">
-    <a class="brand" href={base}>DatabaseStory</a>
+    <a class="brand-mark" href={base} aria-label="DatabaseStory, home"><span>Database</span><span>Story</span></a>
   </div>
   <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
     <span class="nav-toggle-lines"><span></span></span>
   </button>
   <div class="topbar-tools">
     <nav class="topnav" aria-label="Main navigation">
-      {NAV.map((item) => <a class="menu-card" href={`${base}${item.href}`}>{item.label}</a>)}
+      <span class="topnav-half">{NAV.slice(0, half).map((item) => <a class="menu-card" href={`${base}${item.href}`}>{item.label}</a>)}</span>
+      <span class="topnav-gap" aria-hidden="true"></span>
+      <span class="topnav-half">{NAV.slice(half).map((item) => <a class="menu-card" href={`${base}${item.href}`}>{item.label}</a>)}</span>
     </nav>
   </div>
 </header>

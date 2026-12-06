@@ -82,7 +82,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 // Smooth scroll to same-page anchors (1.6s, power2.inOut like acquired.fm).
-const easeInOutQuad = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href*="#"]');
   if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) {
@@ -105,20 +104,8 @@ document.addEventListener("click", (event) => {
   const to = Math.max(0, target.getBoundingClientRect().top + from - offset);
   history.pushState(null, "", url.hash);
 
-  if (prefersReducedMotion) {
-    window.scrollTo(0, to);
-    return;
-  }
-  const duration = 1600;
-  const start = performance.now();
-  const step = (now) => {
-    const t = Math.min(1, (now - start) / duration);
-    window.scrollTo(0, from + (to - from) * easeInOutQuad(t));
-    if (t < 1) {
-      requestAnimationFrame(step);
-    }
-  };
-  requestAnimationFrame(step);
+  // Jump straight there: no animated scroll
+  window.scrollTo(0, to);
 });
 
 document.querySelectorAll("[data-beehiiv-form]").forEach((form) => {
@@ -272,6 +259,11 @@ document.querySelectorAll(".brand").forEach((brand) => {
 // Sticky audio player. Set it to the episode to play, e.g.
 //   { title: "Name, Role @Company", src: "assets/audio/<slug>.mp3", page: "articles/<slug>.html" }
 // (paths relative to the site root), or null for no player.
+// No audio bar is pinned to the bottom of the page: the episode and the
+// read-aloud players below stay off. The podcast block on the home page plays
+// the episode itself.
+const FIXED_AUDIO_BAR = false;
+
 const audioEpisode = {
   title: "Alex Padula, Founder & Architect @TidesDB",
   src: "assets/audio/alex-padula.mp3",
@@ -279,7 +271,7 @@ const audioEpisode = {
 };
 
 (() => {
-  if (!audioEpisode) {
+  if (!audioEpisode || !FIXED_AUDIO_BAR) {
     return;
   }
   // Interviews get the read-aloud player instead (see "Read aloud" below).
@@ -675,21 +667,13 @@ if (motionOK && places.length) {
   parallax();
 }
 
-// Project cards: a soft glow follows the pointer.
-document.querySelectorAll(".project-card").forEach((card) => {
-  card.addEventListener("pointermove", (event) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-  });
-});
 
 // ---------------------------------------------------------------
 // Listen: the recorded interview (assets/audio/<slug>.mp3), following the text
 // paragraph by paragraph. Interviews without a recording get no player.
 // ---------------------------------------------------------------
 const reader = (() => {
-  if (!articleBody || !articlePage.dataset.guest || !("speechSynthesis" in window)) {
+  if (!FIXED_AUDIO_BAR || !articleBody || !articlePage.dataset.guest || !("speechSynthesis" in window)) {
     return null;
   }
   // Still playing from a previous page: that player stays (see "Keep the audio playing").
@@ -1186,7 +1170,7 @@ if (articleBody) {
     pop.style.top = `${rect.top + window.scrollY}px`;
     current = { text, el: host.closest("p, li, blockquote, h2") || host };
     const listenAct = pop.querySelector('[data-act="listen"]');
-    if (listenAct) listenAct.hidden = !reader.hasAudio();
+    if (listenAct) listenAct.hidden = !reader?.hasAudio();
     pop.classList.add("is-visible");
   };
 
@@ -1249,48 +1233,9 @@ if (articleBody) {
     document.documentElement.style.setProperty("--topbar-h", `${topbar.offsetHeight}px`);
   }
 
-  // Books land on the shelf, row after row.
-  books.forEach((book, index) => (book.style.viewTransitionName = `book-${index}`));
-  const land = (els) => {
-    els.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-    els.forEach((el, i) => {
-      el.style.setProperty("--d", `${Math.min(i, 10) * 70}ms`);
-      el.classList.add("is-in");
-    });
-  };
-  if (motionOK && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target);
-        visible.forEach((el) => io.unobserve(el));
-        if (visible.length) land(visible);
-      },
-      { threshold: 0.15 }
-    );
-    books.forEach((book) => io.observe(book));
-  } else {
-    books.forEach((book) => book.classList.add("is-in"));
-  }
-  onceInView(document.querySelectorAll(".resource, .nonreader"), (el) => el.classList.add("is-in"), { threshold: 0.15 });
-
-  // Tilt and shine follow the pointer.
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    shelf.querySelectorAll(".book-open").forEach((button) => {
-      const book = button.querySelector(".book-3d");
-      button.addEventListener("pointermove", (event) => {
-        const rect = button.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        book.style.setProperty("--ry", `${(x * 18).toFixed(2)}deg`);
-        book.style.setProperty("--rx", `${(-y * 12).toFixed(2)}deg`);
-        book.style.setProperty("--shine", `${Math.round((x + 0.5) * 100)}%`);
-      });
-      button.addEventListener("pointerleave", () => {
-        book.style.setProperty("--ry", "0deg");
-        book.style.setProperty("--rx", "0deg");
-      });
-    });
-  }
+  // Books sit on the shelf from the start: no landing, no tilt.
+  books.forEach((book) => book.classList.add("is-in"));
+  document.querySelectorAll(".resource, .nonreader").forEach((el) => el.classList.add("is-in"));
 
   // Filters: one topic and one guest at a time.
   const params = new URLSearchParams(window.location.search);
@@ -1329,11 +1274,7 @@ if (articleBody) {
 
   const update = (change) => {
     Object.assign(filter, change);
-    if (motionOK && document.startViewTransition) {
-      document.startViewTransition(apply);
-    } else {
-      apply();
-    }
+    apply();
   };
 
   chips.forEach((chip) => chip.addEventListener("click", () => update({ cat: chip.dataset.filter })));
@@ -1342,82 +1283,14 @@ if (articleBody) {
   );
   if (filter.guest) apply();
 
-  // Dialog: the book comes forward and its cover swings open on the guest's words.
-  const dialog = document.querySelector(".book-dialog");
-  if (!dialog || typeof dialog.showModal !== "function") return;
-  const $ = (sel) => dialog.querySelector(sel);
-  let lastTrigger = null;
-
-  const openBook = (button) => {
-    const d = button.dataset;
-    const picks = JSON.parse(d.picks);
-    lastTrigger = button;
-    $(".book-big-cover img").src = d.cover;
-    $(".book-big").style.setProperty("--ar", d.ar);
-    $(".book-dialog-cat").textContent = `${d.catLabel} · ${d.year}`;
-    $(".book-dialog-title").textContent = d.title;
-    $(".book-dialog-author").textContent = d.author;
-    $(".book-dialog-note").textContent = d.note || "";
-    const list = $(".book-dialog-picks");
-    list.innerHTML = "";
-    picks.forEach((pick) => {
-      const row = document.createElement("div");
-      row.className = "book-pick";
-      row.innerHTML = `<img src="./assets/faces/${pick.guest}.jpg" alt="" /><span class="book-pick-name"></span><span class="book-pick-role"></span><blockquote class="book-pick-quote"></blockquote><a></a>`;
-      row.querySelector(".book-pick-name").textContent = pick.name;
-      row.querySelector(".book-pick-role").textContent = pick.role;
-      row.querySelector(".book-pick-quote").textContent = `“${pick.quote}”`;
-      const a = row.querySelector("a");
-      a.href = pick.href;
-      a.textContent = `Read ${pick.name.split(" ")[0]}’s answer →`;
-      list.appendChild(row);
-    });
-    const link = $(".book-dialog-link");
-    link.hidden = !d.link;
-    if (d.link) link.href = d.link;
-
-    dialog.classList.remove("is-closing");
-    // A fresh copy restarts the text animation for each book.
-    const text = $(".book-dialog-text");
-    text.replaceWith(text.cloneNode(true));
-    dialog.showModal();
-    history.replaceState(null, "", `#${button.closest(".book").id}`);
-    track("Book opened", { book: button.closest(".book").id });
-  };
-
-  const closeBook = () => {
-    const done = () => {
-      dialog.classList.remove("is-closing");
-      dialog.close();
-      lastTrigger?.focus({ preventScroll: true });
-    };
-    history.replaceState(null, "", window.location.pathname + window.location.search);
-    if (!motionOK) {
-      done();
-      return;
-    }
-    dialog.classList.add("is-closing");
-    setTimeout(done, 320);
-  };
-
+  // A book takes you to the first guest's answer that recommends it.
   shelf.addEventListener("click", (event) => {
     const button = event.target.closest(".book-open");
-    if (button) openBook(button);
+    if (!button) return;
+    const [first] = JSON.parse(button.dataset.picks);
+    track("Book opened", { book: button.closest(".book").id });
+    if (first) window.location.href = first.href;
   });
-  $(".book-dialog-close").addEventListener("click", closeBook);
-  dialog.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    closeBook();
-  });
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) closeBook();
-  });
-
-  const fromHash = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-  if (fromHash && fromHash.classList.contains("book")) {
-    fromHash.scrollIntoView({ block: "center" });
-    openBook(fromHash.querySelector(".book-open"));
-  }
 })();
 
 // Which platform visitors pick from the "Listen" menu and badges.

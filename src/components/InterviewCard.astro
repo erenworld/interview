@@ -1,25 +1,30 @@
 ---
-import { formatDate, type Interview } from "../data/interviews";
+import { type Interview } from "../data/interviews";
+import { existsSync } from "node:fs";
 import { optimized } from "../lib/images";
 
 interface Props {
   interview: Interview;
 }
 const { interview: i } = Astro.props;
-const photo = await optimized(i.photo, { width: 400 });
+// The teal duotone from tools/duotone.mjs when it exists, the original photo otherwise
+const duotone = `assets/duotone/${i.photo.split("/").pop()!.replace(/\.[^.]+$/, "")}.jpg`;
+const photo = await optimized(existsSync(`src/${duotone}`) ? duotone : i.photo, { width: 96, densities: [1, 2] });
+// The topic shown on the card; every tag stays in the markup for the filters
+const topic = i.tags.find((tag) => tag !== "Interviews");
 ---
 <a class="article-card" href={`./articles/${i.slug}.html`}>
-  <div class="article-card-header">
-    <span class="article-media"><img class="article-avatar" loading="lazy" decoding="async" width="400" height="400" src={photo.src} srcset={photo.srcset} alt={`Portrait of ${i.name}`} /></span>
-    <div>
-      <h2>{i.name}</h2>
-      <p class="article-role">{i.role}</p>
-      <p class="article-meta">{formatDate(i.published)} by Eren Turkoglu</p>
+  <div class="card-person">
+    <span class="article-media">
+      <img class="article-avatar" loading="lazy" decoding="async" width="96" height="96" src={photo.src} srcset={photo.srcset} alt={`Portrait of ${i.name}`} />
+    </span>
+    <div class="card-person-text">
+      <h3 class="article-headline">{i.name}</h3>
+      <p class="card-role">{i.role}</p>
     </div>
   </div>
-  <p class="article-excerpt">{i.excerpt}</p>
+  <p class="article-excerpt card-short">{i.excerpt}</p>
   <div class="tag-row">
-    {i.tags.map((tag) => <span class="tag">{tag}</span>)}
+    {i.tags.map((tag) => <span class:list={["tag", { "is-hidden": tag !== topic }]}>{tag}</span>)}
   </div>
-  <span class="btn article-cta">Read interview <span class="btn-arrow" aria-hidden="true">→</span></span>
 </a>

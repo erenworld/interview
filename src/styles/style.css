@@ -3865,9 +3865,9 @@ html.motion .nonreader.is-in {
 
 
 /* No motion: no transitions, animations or delays anywhere, except the Listen buttons and the guest faces in the hero. */
-:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *)),
-:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *))::before,
-:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *))::after {
+:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *, .fr-hero-reel-track)),
+:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *, .fr-hero-reel-track))::before,
+:where(*:not(.listen-menu, .listen-menu *, .listen-btn, .listen-btn *, .hero-avatars, .hero-avatars *, .fr-hero-reel-track))::after {
   transition: none !important;
   animation: none !important;
 }

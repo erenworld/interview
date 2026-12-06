@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 export const SITE_URL = "https://databasestory.com";
-export const SUBSTACK = "https://databasestory.substack.com";
 export const DEFAULT_OG = "assets/og-default.jpg";
 // Audience stats: the site code chosen when creating the GoatCounter account.
 export const GOATCOUNTER = "databasestory";

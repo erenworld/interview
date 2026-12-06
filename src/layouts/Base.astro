@@ -1,9 +1,10 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { ASSET_VERSION, DEFAULT_OG, GOATCOUNTER, SUBSTACK, absolute } from "../data/site";
+import { ASSET_VERSION, DEFAULT_OG, GOATCOUNTER, absolute } from "../data/site";
 import "../styles/fonts.css";
 import "../styles/style.css";
+import "../styles/review.css";
 
 interface Props {
   title: string;
@@ -36,7 +37,9 @@ const {
 } = Astro.props;
 
 const url = absolute(path);
-const image = absolute(ogImage ?? DEFAULT_OG);
+// The version makes X, LinkedIn and Slack fetch the redrawn share images
+// (tools/og.mjs) instead of the copies they cached
+const image = `${absolute(ogImage ?? DEFAULT_OG)}?v=4`;
 // Escape "</" so the JSON can never close its <script> tag early.
 const ld = JSON.stringify(jsonLd, null, 2).replace(/<\//g, "<\\/");
 ---
@@ -61,7 +64,6 @@ const ld = JSON.stringify(jsonLd, null, 2).replace(/<\//g, "<\\/");
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}site.webmanifest`} />
     <link rel="alternate" type="application/rss+xml" title="DatabaseStory interviews" href="/rss.xml" />
-    <link rel="alternate" type="application/rss+xml" title="DatabaseStory newsletter" href={`${SUBSTACK}/feed`} />
     <link rel="alternate" type="application/rss+xml" title="DatabaseStory Podcast" href="/podcast.xml" />
 
     <meta property="og:site_name" content="DatabaseStory" />
@@ -70,8 +72,8 @@ const ld = JSON.stringify(jsonLd, null, 2).replace(/<\//g, "<\\/");
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="3840" />
+    <meta property="og:image:height" content="2016" />
     <meta property="og:locale" content="en_US" />
     {published && <meta property="article:published_time" content={published} />}
     {published && <meta property="article:author" content="Eren Turkoglu" />}
@@ -80,13 +82,17 @@ const ld = JSON.stringify(jsonLd, null, 2).replace(/<\//g, "<\\/");
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     {/* The body text and interface fonts, fetched before the stylesheet asks for them */}
-    <link rel="preload" href="/assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/geist-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={ld} />
     <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
   </head>
   <body class={bodyClass}>
     <div class:list={["site-shell", shellClass]} {...shellAttrs}>
+      <p class="sponsor-banner">
+        TidesDB, a fast embeddable storage engine, faster than RocksDB.
+        <a href="https://tidesdb.com/?utm_source=databasestory" target="_blank" rel="noopener">Learn more</a>
+      </p>
       <slot name="banner" />
       <Header base={base} />
       <slot />

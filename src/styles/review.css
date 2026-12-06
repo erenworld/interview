@@ -1,0 +1,1604 @@
+/* ---------------------------------------------------------------
+   Theme: an editorial article index, after review.firstround.com/articles.
+   Instrument Sans (OFL) stands in for its Skandia: Book for text,
+   Medium for headlines, Bold for the small topic pills.
+   Off-white paper, near-black ink, a mint accent, big pill filters, and a
+   four-column grid split by hairlines. Loaded after style.css: remove its
+   import in Base.astro to undo.
+   --------------------------------------------------------------- */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --paper: #fbfbf6;
+  --ink: #000503;
+  --mint: #21fbac;
+  --rule: rgba(0, 5, 3, 0.14);
+  --pill-line: rgba(0, 5, 3, 0.3);
+
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-title: var(--sans);
+  --font-display: var(--sans);
+  --font-sans: var(--sans);
+  --font-body: var(--sans);
+  --font-serif: var(--sans);
+  --title-tracking: -0.02em;
+
+  --black: var(--ink);
+  --warm-white: var(--paper);
+  --cream: var(--paper);
+  --brand-bright: var(--ink);
+  --brand-deep: var(--ink);
+  --brand-mid: var(--ink);
+
+  --background: var(--paper);
+  --background-muted: #f1f1ea;
+  --foreground: var(--ink);
+  --accent: var(--ink);
+  --accent-bright: var(--mint);
+  --button-fill: var(--ink);
+  --button-text: var(--paper);
+  --media-bg: #ecece5;
+  --media-fg: var(--ink);
+
+  --r-xs: 0;
+  --r-sm: 0;
+  --r-base: 0;
+  --r-lg: 0;
+  --r-full: 60px;
+  --pad: clamp(20px, 3.4vw, 48px);
+  --max: 1280px;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.title-fallback {
+  --title-tracking: -0.02em;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Sponsor ---------- */
+.sponsor-banner {
+  margin: 0;
+  padding: 10px var(--pad);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+  background: #193edc;
+}
+
+.sponsor-banner a {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 12px;
+  border-radius: 60px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  background: #0a2540;
+}
+
+.sponsor-banner a:hover {
+  background: #000;
+}
+
+/* ===============================================================
+   Header: the wordmark centred, links on either side
+   =============================================================== */
+.topbar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 116px;
+  padding: 0 var(--pad);
+  background: var(--paper);
+  border: 0;
+}
+
+.topbar-brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 7px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: none;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Two halves around a gap the wordmark sits in, so it stays centred */
+.topnav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+}
+
+.topnav-half {
+  display: flex;
+}
+
+.topnav-half:first-child {
+  justify-content: flex-end;
+}
+
+.menu-card {
+  height: auto;
+  padding: 8px 24px;
+  background: none !important;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.menu-card:hover,
+.menu-card[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    justify-content: space-between;
+    height: 72px;
+  }
+  .topbar-tools {
+    width: auto;
+  }
+  .topnav {
+    display: flex;
+  }
+  .topnav-half {
+    display: contents;
+  }
+  .topbar-brand {
+    position: static;
+    transform: none;
+  }
+  .brand {
+    font-size: 11px;
+  }
+  .topnav-gap {
+    display: none;
+  }
+}
+
+/* ===============================================================
+   Type
+   =============================================================== */
+.home-title,
+.article-header h1,
+.section-title,
+.featured-title,
+.page-title,
+.article-nav-title,
+.footer-cta-title,
+.offer-title,
+.book-dialog-title,
+.slot-rank,
+.article-body h2,
+.article-body h3,
+.person-name,
+.topic-title,
+.resource-title,
+.footer-brand,
+.project-name,
+.shelf-title,
+.book-title,
+.book-pick-name,
+.answer-name {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: var(--title-tracking);
+}
+
+.page-title,
+.article-header h1 {
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.article-body h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.2;
+}
+
+.section-label,
+.article-nav-label,
+.footer-label {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pull-quote blockquote p {
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* ===============================================================
+   Pills: filters, buttons and topic tags
+   =============================================================== */
+.filter-btn,
+.chip,
+.hero-button,
+.btn,
+.back-link,
+.share-link,
+.listen-btn,
+.topic-more a {
+  height: auto;
+  padding: 13px 24px;
+  border: 1px solid var(--pill-line);
+  border-radius: 60px;
+  background: none;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.filter-btn:hover,
+.chip:hover,
+.btn:hover,
+.back-link:hover,
+.share-link:hover {
+  border-color: var(--ink);
+  background: none;
+}
+
+.filter-btn.active,
+.chip.active,
+.chip[aria-pressed="true"],
+.hero-button.primary {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--ink);
+}
+
+.tag,
+.project-tags span,
+.featured-badge,
+.person-badge,
+.book-badge,
+.podcast-badge,
+.resource-count,
+.topic-faces-more,
+.q-time {
+  border-radius: 60px;
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: 6px 8px;
+  border: 1px solid #bcbcb6;
+  background: none;
+  font-size: 10px;
+  line-height: 10px;
+  color: var(--ink);
+}
+
+.tag.is-hidden {
+  display: none;
+}
+
+/* ===============================================================
+   Home: filters and the four-column grid
+   =============================================================== */
+.home-section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px var(--pad) 0;
+}
+
+.filter-row {
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.article-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+@media (max-width: 1000px) {
+  .article-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .article-list { grid-template-columns: 1fr; }
+}
+
+/* Each card: hairline on the left (not the first in a row), hairline under each row */
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 16px 16px;
+  margin-bottom: 16px;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  background: none;
+}
+
+.article-card {
+  padding-top: 16px;
+  margin-bottom: 0;
+}
+
+/* Same padding on every card, so the four columns are equally wide; the
+   list's negative margin keeps the outer edges flush with the page */
+.article-list {
+  margin: 0 -16px;
+}
+
+@media (min-width: 1001px) {
+  .article-card:nth-child(4n + 1) { border-left-color: transparent; }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .article-card:nth-child(2n + 1) { border-left-color: transparent; }
+}
+@media (max-width: 600px) {
+  .article-card { border-left-color: transparent; }
+}
+
+.article-card .article-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Portrait, so the whole head shows: the duotone square is only trimmed at the sides */
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--media-bg);
+}
+
+.article-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.article-card .tag-row {
+  display: flex;
+  min-height: 24px;
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+.article-headline {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-card:hover .article-headline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article-card .article-excerpt {
+  max-width: none;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 22.4px;
+  color: var(--ink);
+  -webkit-line-clamp: 4;
+}
+
+/* ===============================================================
+   Podcast + logos + newsletter, in the same quiet voice
+   =============================================================== */
+#podcast {
+  padding-top: 80px;
+}
+
+.cta-card {
+  padding: 40px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cta-card .section-label,
+.cta-card .section-title,
+.cta-card .cta-text,
+.cta-card .podcast-feed a {
+  color: var(--paper);
+}
+
+.podcast-badge {
+  border-radius: 60px;
+}
+
+.logo-section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 80px var(--pad) 0;
+}
+
+.logo-section-label {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.logo-grid,
+.logo-cell {
+  border-color: var(--rule);
+}
+
+/* Brand colours, as before. The old theme inverted the dark wordmarks for its
+   dark background; on this light paper they show as they are. */
+.logo-img,
+.logo-aws,
+.logo-rds,
+.logo-mongodb,
+.logo-microsoft,
+.logo-yuga,
+.logo-percona,
+.logo-dalibo,
+.logo-databene {
+  filter: none;
+  opacity: 1;
+}
+
+.footer-cta {
+  border-radius: 24px;
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.footer-cta .section-label,
+.footer-cta-title,
+.footer-cta p {
+  color: var(--ink);
+}
+
+.footer-cta-title {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -0.035em;
+}
+
+.footer-cta .btn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Surfaces ---------- */
+.featured,
+.readme-card,
+.offer-card,
+.resource,
+.topic-card a,
+.answer-card,
+.article-nav-card a,
+.article-body .project-card,
+.article-body .shelf-card,
+.slot-list li {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: none;
+  box-shadow: none;
+}
+
+.listen-list,
+.ds-toast,
+.sel-pop {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 16px 40px -20px rgba(0, 5, 3, 0.35);
+}
+
+.audio-player {
+  /* The player's own rules colour its text and icons with --warm-white */
+  --warm-white: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  box-shadow: none;
+}
+
+.audio-btn:hover {
+  background: rgba(0, 5, 3, 0.06);
+}
+
+.audio-progress {
+  background: linear-gradient(90deg, var(--ink) var(--progress), rgba(0, 5, 3, 0.15) var(--progress));
+}
+
+.audio-speed {
+  border: 1px solid var(--pill-line);
+  border-radius: 60px;
+}
+
+.book-dialog::backdrop {
+  background: rgba(251, 251, 246, 0.85);
+}
+
+.article-body code,
+.article-body pre {
+  background: #f1f1ea;
+}
+
+/* ---------- Footer ---------- */
+.footer-col a {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer-bottom {
+  font-family: var(--sans);
+  font-size: 13px;
+  border-color: var(--rule);
+}
+
+
+/* ===============================================================
+   Footer, after First Round Review's: black, link columns, a notepad
+   with a guest quote to shuffle, and a "Published by" line
+   =============================================================== */
+.fr-footer {
+  margin-top: clamp(64px, 8vw, 120px);
+  padding: 56px var(--pad) 0;
+  background: #000;
+  color: var(--paper);
+}
+
+.fr-footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-bottom: 72px;
+}
+
+.fr-footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 92px;
+  row-gap: 16px;
+  align-content: start;
+}
+
+.fr-footer-links a {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.fr-footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fr-notepad {
+  align-self: start;
+  padding: 32px;
+  border: 1px solid rgba(251, 251, 246, 0.3);
+}
+
+.fr-notepad-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.fr-notepad-quote {
+  margin: 20px 0 0;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.fr-notepad-quote a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.fr-notepad-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fr-notepad-shuffle:hover svg {
+  transform: translateX(3px);
+}
+
+.fr-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 28px 0 56px;
+  border-top: 1px solid rgba(251, 251, 246, 0.25);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fr-published {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fr-published-mark {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.5px;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.fr-footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fr-footer-meta a {
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.fr-footer-meta a:hover {
+  text-decoration: underline;
+}
+
+.fr-social {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(251, 251, 246, 0.4);
+  border-radius: 50%;
+}
+
+.fr-social:hover {
+  background: var(--paper);
+  color: #000 !important;
+}
+
+@media (max-width: 800px) {
+  .fr-footer-top {
+    grid-template-columns: 1fr;
+  }
+  .fr-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ===============================================================
+   Home hero: title and actions on the left, four duotone guests on the right
+   =============================================================== */
+.fr-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "label   faces"
+    "title   faces"
+    "text    faces"
+    "actions faces";
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: clamp(32px, 5vw, 80px);
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) var(--pad) 0;
+}
+
+.fr-hero > .section-label { grid-area: label; margin: 0 0 20px; }
+
+.fr-hero-title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(48px, 6.4vw, 92px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.fr-hero-text {
+  grid-area: text;
+  max-width: 30rem;
+  margin: 28px 0 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.fr-hero-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.fr-hero-faces {
+  grid-area: faces;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-self: start;
+}
+
+.fr-hero-faces a {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--media-bg);
+}
+
+.fr-hero-faces img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fr-hero-faces a:nth-child(even) {
+  transform: translateY(40px);
+}
+
+@media (max-width: 900px) {
+  .fr-hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: "label" "title" "text" "actions" "faces";
+  }
+  .fr-hero-faces {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+  .fr-hero-faces a:nth-child(even) {
+    transform: none;
+  }
+}
+
+/* Logos straight under the hero */
+.fr-hero + .logo-section {
+  padding-top: clamp(80px, 9vw, 120px);
+}
+
+.home-section#interviews {
+  padding-top: clamp(64px, 7vw, 96px);
+}
+
+/* ===============================================================
+   Tags: square lavender chips with violet text, no border, no radius
+   =============================================================== */
+.tag,
+.project-tags span {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 0;
+  background: #f5f3fe;
+  color: #5b21e6;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+.tag-row,
+.project-tags {
+  gap: 2px;
+}
+
+/* ===============================================================
+   Wordmark: a black block, "Database / Story" on two lines.
+   Its own class, so the old letter-scramble script (.brand) leaves it alone.
+   =============================================================== */
+.brand-mark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 9px 12px 10px;
+  background: #000;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .brand-mark {
+    font-size: 15px;
+    padding: 7px 9px 8px;
+  }
+}
+
+/* The room kept under the page for the fixed audio player sits inside the
+   black footer, not in the body, so no paper strip shows under the footer */
+body.has-audio-player {
+  padding-bottom: 0;
+}
+
+body.has-audio-player .fr-footer {
+  padding-bottom: 104px;
+}
+
+@media (max-width: 720px) {
+  body.has-audio-player .fr-footer {
+    padding-bottom: 92px;
+  }
+}
+
+/* Card portraits: small circles, the duotone square shown whole */
+.article-card .article-media {
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.article-card .tag-row {
+  margin-top: 24px;
+}
+
+/* Card head: the round portrait, with the name and role beside it */
+.card-person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.card-person .article-media {
+  flex: none;
+  width: 72px;
+}
+
+.card-person-text {
+  min-width: 0;
+}
+
+.card-person .article-headline {
+  -webkit-line-clamp: 1;
+  line-height: 1.2;
+}
+
+.card-role {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: rgba(0, 5, 3, 0.62);
+}
+
+.card-person + .tag-row {
+  margin-top: 20px;
+}
+
+/* A short description: two lines at most */
+.article-card .card-short {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 21px;
+  color: rgba(0, 5, 3, 0.8);
+  -webkit-line-clamp: 2;
+}
+
+.card-short + .tag-row {
+  margin-top: 14px;
+}
+
+/* ===============================================================
+   Podcast: editorial, on the paper. A rule, the title and the platforms,
+   then the episode: a big duotone portrait beside the guest's own words
+   =============================================================== */
+.pod {
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+}
+
+.pod-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: baseline;
+}
+
+.pod-title {
+  margin: 0;
+  font-size: clamp(40px, 4.6vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.pod-text {
+  max-width: 26rem;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.pod-links {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.pod-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.pod-episode {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
+  margin-top: 48px;
+}
+
+.pod-episode-photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--media-bg);
+}
+
+.pod-episode-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pod-episode-quote {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.pod-episode-name {
+  margin: 32px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.pod-episode-role {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: rgba(0, 5, 3, 0.62);
+}
+
+.pod-play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-top: 28px;
+  padding: 0 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.pod-play:hover {
+  background: #2a2d2b;
+}
+
+@media (max-width: 900px) {
+  .pod-head,
+  .pod-episode {
+    grid-template-columns: 1fr;
+  }
+  .pod-head {
+    gap: 16px;
+  }
+}
+
+/* ===============================================================
+   Library: flat covers seen from the front, nothing moves
+   =============================================================== */
+.library-page .book-drop,
+.library-page .book-badge,
+.library-page .resource,
+.library-page .nonreader {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  translate: none !important;
+  transform: none !important;
+}
+
+.library-page .book-3d {
+  transform: none !important;
+  transition: none !important;
+}
+
+.library-page .book-back,
+.library-page .book-pages,
+.library-page .book-shine,
+.library-page .book-cover::before {
+  display: none !important;
+}
+
+.library-page .book-cover {
+  transform: none !important;
+  box-shadow: 0 1px 2px rgba(0, 5, 3, 0.18);
+}
+
+.library-page .book-open::after {
+  display: none;
+}
+
+.library-page .book-badge {
+  background: var(--mint);
+  color: var(--ink);
+  border: 0;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+/* Library: no faces. The guest filter keeps the names, each book keeps
+   "Yves & Ege" without the little portraits */
+.library-page .shelf-guest img,
+.library-page .book-faces,
+.library-page .book-pick img {
+  display: none !important;
+}
+
+.library-page .shelf-guest {
+  padding: 6px 2px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.library-page .shelf-guest[aria-pressed="true"],
+.library-page .shelf-guest.is-active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.library-page .shelf-guests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.library-page .shelf-guest,
+.library-page .shelf-guest span {
+  width: auto;
+  text-transform: none;
+}
+
+/* "Recommended twice": centred over the cover without a transform (the
+   library turns transforms off), in the same square lavender as the tags */
+.library-page .book-badge {
+  left: 0 !important;
+  right: 0 !important;
+  width: max-content;
+  margin: 0 auto;
+  padding: 5px 10px;
+  border-radius: 0;
+  background: #f5f3fe;
+  color: #5b21e6;
+  box-shadow: none !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Library filters scroll with the page: the header here is not fixed, so a
+   pinned bar left a gap above it where the covers showed through */
+.library-page .shelf-controls {
+  position: static;
+}
+
+/* ===============================================================
+   Grid: no rule under the last row
+   =============================================================== */
+@media (min-width: 1001px) {
+  .article-card:nth-child(4n + 1):nth-last-child(-n + 4),
+  .article-card:nth-child(4n + 1):nth-last-child(-n + 4) ~ .article-card {
+    border-bottom-color: transparent;
+  }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .article-card:nth-child(2n + 1):nth-last-child(-n + 2),
+  .article-card:nth-child(2n + 1):nth-last-child(-n + 2) ~ .article-card {
+    border-bottom-color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .article-card:last-child {
+    border-bottom-color: transparent;
+  }
+}
+
+/* ===============================================================
+   Mobile menu: a full-width list, left aligned, one even rule per link
+   =============================================================== */
+@media (max-width: 760px) {
+  .topnav {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--pad) 32px;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+  }
+
+  .topnav-half {
+    display: contents;
+  }
+
+  .topnav .menu-card,
+  .topnav .menu-card:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 18px 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    background: none !important;
+    font-family: var(--sans);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-align: left;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .topnav .menu-card::after {
+    content: "→";
+    font-size: 22px;
+    color: rgba(0, 5, 3, 0.35);
+  }
+
+  .topnav .menu-card:hover {
+    padding-left: 0;
+  }
+
+  .topnav .menu-card[aria-current="page"] {
+    border-left: 0;
+    background: none;
+    text-decoration: none;
+  }
+
+  .topnav .menu-card[aria-current="page"]::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--pill-line);
+    border-radius: 50%;
+    background: none;
+  }
+
+}
+
+/* ===============================================================
+   Phones: every guest in a strip that scrolls on its own, in place
+   of the four portraits
+   =============================================================== */
+.fr-hero-reel {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .fr-hero-faces {
+    display: none;
+  }
+
+  .fr-hero-reel {
+    grid-area: faces;
+    display: block;
+    margin: 40px calc(var(--pad) * -1) 0;
+    overflow: hidden;
+  }
+
+  .fr-hero-reel-track {
+    display: flex;
+    gap: 10px;
+    width: max-content;
+    animation: fr-reel 60s linear infinite;
+  }
+
+  .fr-hero-reel img {
+    flex: none;
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  @keyframes fr-reel {
+    /* Two copies of the strip: moving by one copy (plus its gap) loops seamlessly */
+    to { transform: translate3d(calc(-50% - 5px), 0, 0); }
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .fr-hero-reel {
+    overflow-x: auto;
+  }
+  .fr-hero-reel-track {
+    animation: none;
+  }
+}
+
+/* Articles: the "#" that copies a question's link. Hovered, it took the
+   accent colour, which is the ink here: a black disc hiding the "#".
+   Lavender and violet like the tags instead, with no movement. */
+.q-anchor {
+  transform: none;
+  border-color: rgba(0, 5, 3, 0.14);
+}
+
+.q-anchor:hover,
+.q-anchor.is-copied {
+  color: #5b21e6;
+  background: #f5f3fe;
+  border-color: #f5f3fe;
+}
+
+.q-time {
+  border-color: rgba(0, 5, 3, 0.3);
+}
+
+/* Article cards stay still: no lift, no pointer glow, no sliding arrow,
+   no fanning book covers. Hovering only darkens the border. */
+.article-body .project-card {
+  background: none;
+  transition: none;
+}
+
+.article-body .project-card:hover {
+  transform: none;
+  border-color: var(--ink);
+}
+
+.project-arrow,
+.project-card:hover .project-arrow {
+  transform: none;
+  transition: none;
+  color: rgba(0, 5, 3, 0.6);
+}
+
+.article-body .shelf-card:hover {
+  border-color: var(--ink);
+}
+
+.article-body .shelf-covers img,
+.shelf-card:hover .shelf-covers img {
+  margin-left: -22px;
+  transform: rotate(calc((var(--i) - 1) * 5deg));
+  transition: none;
+}
+
+/* Sponsor: the address in plain text, with a copy button, under the mail buttons */
+.sponsor-mail {
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: rgba(0, 5, 3, 0.7);
+}
+
+.sponsor-mail a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.sponsor-copy {
+  margin-left: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--pill-line);
+  border-radius: 60px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sponsor-copy:hover {
+  border-color: var(--ink);
+}
+
+/* The hero has no eyebrow label: the title keeps the place it had under it
+   (20px label + 20px gap) */
+.fr-hero-title {
+  margin-top: 40px;
+}
+
+/* Sponsor: current sponsor line and the reach figures */
+.sponsor-current {
+  margin: 24px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.sponsor-current a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.sponsor-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.sponsor-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 20px 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sponsor-stats strong {
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.sponsor-stats span {
+  font-size: 15px;
+  color: rgba(0, 5, 3, 0.62);
+}
+
+.sponsor-stats-note {
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .sponsor-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Sponsor: the highlighted offer stays on paper, readable, with a mint button */
+.sponsor-page .offer-card-featured {
+  background: none;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.sponsor-page .offer-card-featured .offer-tier,
+.sponsor-page .offer-card-featured .offer-title,
+.sponsor-page .offer-card-featured .offer-list,
+.sponsor-page .offer-card-featured li {
+  color: var(--ink);
+}
+
+.sponsor-page .offer-price {
+  color: rgba(0, 5, 3, 0.62);
+}
+
+.sponsor-page .offer-card-featured .btn {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--ink);
+}
+
+/* Sponsor: the contact block in the same editorial voice as the podcast */
+.sponsor-page .cta-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 40px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.sponsor-page .cta-card .section-label,
+.sponsor-page .cta-card .section-title,
+.sponsor-page .cta-card .cta-text {
+  color: var(--ink);
+}
+
+.sponsor-page .cta-card .sponsor-mail {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .sponsor-page .cta-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Titles a step bolder, easier to read */
+.section-title,
+.page-title,
+.article-header h1,
+.fr-hero-title,
+.pod-title,
+.article-body h2,
+.offer-title,
+.sponsor-stats strong,
+.article-headline,
+.person-name,
+.topic-title,
+.book-title,
+.pod-episode-quote {
+  font-weight: 600;
+}
+
+/* No black outlines: grey rules and borders */
+.sponsor-page .offer-card-featured,
+.pod,
+.sponsor-page .cta-card,
+.article-body .project-card:hover,
+.article-body .shelf-card:hover {
+  border-color: rgba(0, 5, 3, 0.18);
+}
