@@ -52,7 +52,7 @@ const jsonLd = {
   shellClass="questions-page"
 >
   <main class="people-main">
-    <a class="back-link" href="../questions.html">← All questions</a>
+    <a class="back-link" href="../questions.html"><span class="icon icon-arrow-left" aria-hidden="true"></span> All questions</a>
     <div class="people-head">
       <p class="section-label">{topic.answers.length} answers</p>
       <h1 class="page-title">{topic.title}</h1>
@@ -70,7 +70,7 @@ const jsonLd = {
           </div>
           <p class="answer-question">{a.question}</p>
           <p class="answer-text">{a.excerpt}</p>
-          <a class="answer-more" href={`../articles/${a.interview.slug}.html#${a.id}`}>Read the full answer →</a>
+          <a class="answer-more" href={`../articles/${a.interview.slug}.html#${a.id}`}>Read the full answer <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </li>
       ))}
     </ol>

@@ -1297,9 +1297,12 @@ body.has-audio-player .fr-footer {
   }
 
   .topnav .menu-card::after {
-    content: "→";
-    font-size: 22px;
-    color: rgba(0, 5, 3, 0.35);
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: rgba(0, 5, 3, 0.35);
+    -webkit-mask: url(/assets/icons/arrow-right.svg) center / contain no-repeat;
+    mask: url(/assets/icons/arrow-right.svg) center / contain no-repeat;
   }
 
   .topnav .menu-card:hover {
@@ -1687,4 +1690,237 @@ body.has-audio-player .fr-footer {
   grid-template-areas: none !important;
   grid-template-rows: auto !important;
   grid-auto-flow: column;
+}
+
+/* ===============================================================
+   Icons: Remix Icon (files in public/assets/icons), drawn as a mask so
+   they take the colour and size of the text next to them. No emoji and no
+   arrow characters anywhere: those turn into coloured emoji on phones.
+   =============================================================== */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-arrow-right { --icon: url(/assets/icons/arrow-right.svg); }
+.icon-arrow-left { --icon: url(/assets/icons/arrow-left.svg); }
+.icon-arrow-up-right { --icon: url(/assets/icons/arrow-up-right.svg); }
+.icon-play { --icon: url(/assets/icons/play.svg); }
+.icon-check { --icon: url(/assets/icons/check.svg); }
+.icon-close { --icon: url(/assets/icons/close.svg); }
+
+.back-link,
+.answer-more,
+.pod-links a,
+.resource-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon.project-arrow,
+.icon.listen-arrow {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: baseline;
+}
+
+.q-time .icon {
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.1em;
+}
+
+.shelf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===============================================================
+   Hover: no black or dark borders anywhere, light grey only.
+   Mint buttons keep their own colour.
+   =============================================================== */
+.hero-button:not(.primary):hover,
+.btn:not(.primary):not(.offer-card-featured .btn):not(.footer-cta .btn):hover,
+.back-link:hover,
+.share-link:hover,
+.listen-btn:hover,
+.filter-btn:not(.active):hover,
+.chip:not(.active):hover,
+.sponsor-copy:hover,
+.pod-platforms a:hover,
+.q-time:hover,
+.q-time:focus-visible,
+.resource:hover,
+.topic-card a:hover,
+.topic-card a:focus-visible,
+.article-body .project-card:hover,
+.article-body .shelf-card:hover,
+.article-card:hover .article-cta,
+.featured:hover .btn,
+.audio-speed:hover {
+  border-color: rgba(0, 5, 3, 0.14) !important;
+}
+
+/* ===============================================================
+   Guest rows on phones: portrait with name and role on top, then the
+   short description and the topic tag underneath, full width, nothing
+   squeezed into three columns
+   =============================================================== */
+@media (max-width: 800px) {
+  .home-section .article-list .article-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 20px 0;
+  }
+
+  .home-section .article-list .article-card .card-person {
+    gap: 14px;
+    align-items: center;
+  }
+
+  .home-section .article-list .article-card .card-person .article-media {
+    width: 64px;
+  }
+
+  .home-section .article-list .article-card .article-headline {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .home-section .article-list .article-card .card-role {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .home-section .article-list .article-card .card-short {
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+  }
+
+  .home-section .article-list .article-card .tag-row {
+    justify-content: flex-start;
+  }
+}
+
+/* 14 logos: seven columns, two full rows (two columns on smaller screens) */
+.logo-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.logo-cell {
+  aspect-ratio: 5 / 3;
+}
+
+@media (max-width: 1000px) {
+  .logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .logo-cell {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Wide wordmarks keep a little more room, the square-ish ones a little less */
+.logo-stormatics,
+.logo-dbi {
+  width: 80%;
+}
+
+.logo-nile,
+.logo-tidesdb {
+  max-height: 56px;
+}
+
+/* ===============================================================
+   Logo grid laid out like planetscale.com's: four equal columns, cells
+   about 2.3 times wider than tall, one fine grey rule between every
+   cell and around the grid, each logo centred in a box of about
+   126 x 32 px. The last row is completed with empty cells.
+   =============================================================== */
+.logo-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(0, 5, 3, 0.22);
+  border-left: 1px solid rgba(0, 5, 3, 0.22);
+}
+
+.logo-cell {
+  aspect-ratio: 255 / 112;
+  border-right: 1px solid rgba(0, 5, 3, 0.22);
+  border-bottom: 1px solid rgba(0, 5, 3, 0.22);
+}
+
+.logo-img,
+.logo-stormatics,
+.logo-dbi,
+.logo-nile,
+.logo-tidesdb {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  height: 29%;
+  max-height: none;
+  margin: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .logo-cell-empty {
+    display: none;
+  }
+  .logo-img,
+  .logo-stormatics,
+  .logo-dbi,
+  .logo-nile,
+  .logo-tidesdb {
+    width: 62%;
+    height: 32%;
+  }
+}
+
+/* Logo grid: bigger logos, black rules */
+.logo-grid {
+  border-top-color: var(--ink);
+  border-left-color: var(--ink);
+}
+
+.logo-cell {
+  border-right-color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.logo-img,
+.logo-stormatics,
+.logo-dbi,
+.logo-nile,
+.logo-tidesdb {
+  width: 68%;
+  height: 42%;
+}
+
+@media (max-width: 700px) {
+  .logo-img,
+  .logo-stormatics,
+  .logo-dbi,
+  .logo-nile,
+  .logo-tidesdb {
+    width: 78%;
+    height: 46%;
+  }
 }

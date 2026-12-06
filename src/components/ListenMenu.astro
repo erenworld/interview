@@ -23,7 +23,7 @@ import { PLATFORMS } from "../data/podcast";
           <a href={platform.url} target="_blank" rel="noopener noreferrer" data-platform={platform.name}>
             <svg viewBox={platform.viewBox} aria-hidden="true" set:html={platform.icon(`listen-item-${index}`)} />
             {platform.name}
-            <span class="listen-arrow" aria-hidden="true">↗</span>
+            <span class="listen-arrow icon icon-arrow-up-right" aria-hidden="true"></span>
           </a>
         </li>
       ))

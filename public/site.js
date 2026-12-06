@@ -1092,7 +1092,7 @@ const reader = (() => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "q-time";
-        button.innerHTML = `<span aria-hidden="true">▶</span> ${formatTime(seg.t)}`;
+        button.innerHTML = `<span class="icon icon-play" aria-hidden="true"></span> ${formatTime(seg.t)}`;
         button.setAttribute("aria-label", `Listen from ${formatTime(seg.t)}`);
         heading.insertBefore(button, heading.querySelector(".q-anchor"));
         button.addEventListener("click", () => {

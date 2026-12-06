@@ -18,6 +18,6 @@ const covers = await Promise.all(books.map((book) => optimized(`assets/books/${b
 <Fragment set:html="<!-- ds:extra -->" />
 <a class="shelf-card" href={`../books.html?guest=${slug}#shelf`}>
   <span class="shelf-covers">{books.map((book, index) => <img src={covers[index].src} srcset={covers[index].srcset} alt={book.title} loading="lazy" style={`--i:${index}`} />)}</span>
-  <span class="shelf-text"><span class="section-label">The Library</span><span class="shelf-title">{books.length} book{books.length === 1 ? "" : "s"} from {firstName}’s shelf</span><span class="shelf-cta">Browse every guest’s picks →</span></span>
+  <span class="shelf-text"><span class="section-label">The Library</span><span class="shelf-title">{books.length} book{books.length === 1 ? "" : "s"} from {firstName}’s shelf</span><span class="shelf-cta">Browse every guest’s picks <span class="icon icon-arrow-right" aria-hidden="true"></span></span></span>
 </a>
 <Fragment set:html="<!-- /ds:extra -->" />

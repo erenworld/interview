@@ -21,6 +21,10 @@ const logos = [
   { file: "percona.svg", name: "Percona", cls: "logo-percona" },
   { file: "dalibo.png", name: "Dalibo", cls: "logo-dalibo" },
   { file: "databene.svg", name: "Data Bene", cls: "logo-databene" },
+  { file: "nile.svg", name: "Nile", cls: "logo-nile" },
+  { file: "stormatics.png", name: "Stormatics", cls: "logo-stormatics" },
+  { file: "tidesdb.png", name: "TidesDB", cls: "logo-tidesdb" },
+  { file: "dbi-services.svg", name: "dbi services", cls: "logo-dbi" },
 ];
 // Four guests in teal duotone (tools/duotone.mjs), beside the hero title
 const heroGuests = ["flora-barriele", "damien-clochard", "cornelia-biacsics", "yves-colin"].map(
@@ -111,6 +115,7 @@ const jsonLd = {
         {logos.map((logo, index) => (
           <li class="logo-cell"><img class={`logo-img ${logo.cls}`} src={logoImages[index].src} srcset={logoImages[index].srcset} alt={`${logo.name} logo`} loading="lazy" /></li>
         ))}
+        {Array.from({ length: (4 - (logos.length % 4)) % 4 }, () => <li class="logo-cell logo-cell-empty" aria-hidden="true"></li>)}
       </ul>
     </section>
 
@@ -135,8 +140,8 @@ const jsonLd = {
             work, and the people behind them.
           </p>
           <p class="pod-links">
-            {PLATFORMS.map((platform) => <a href={platform.url} target="_blank" rel="noopener noreferrer">{platform.name} ↗</a>)}
-            <a href={PODCAST_FEED}>RSS ↗</a>
+            {PLATFORMS.map((platform) => <a href={platform.url} target="_blank" rel="noopener noreferrer">{platform.name} <span class="icon icon-arrow-up-right" aria-hidden="true"></span></a>)}
+            <a href={PODCAST_FEED}>RSS <span class="icon icon-arrow-up-right" aria-hidden="true"></span></a>
           </p>
         </div>
         {episode && (
