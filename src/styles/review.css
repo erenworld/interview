@@ -114,8 +114,8 @@ body {
   font-weight: 500;
   line-height: 1.5;
   text-align: center;
-  color: #fff;
-  background: #0f7b3f;
+  color: var(--ink);
+  background: var(--mint);
 }
 
 .sponsor-banner a {
@@ -123,10 +123,10 @@ body {
   margin-left: 10px;
   padding: 2px 12px;
   border-radius: 60px;
-  color: #fff;
+  color: var(--mint);
   font-weight: 500;
   text-decoration: none;
-  background: #0a3d20;
+  background: var(--ink);
 }
 
 .sponsor-banner a:hover {
